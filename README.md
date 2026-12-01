@@ -47,6 +47,7 @@ Touchdown rates rise steadily with recent usage. An RB averaging 20+ touches sco
 | `analyze_closing_lines.py` | Cover rates, over rates, home-field trend and moneyline calibration for every NFL game since 2010 |
 | `analyze_player_props.py` | Prop skew, stat predictability and anytime-TD rates from weekly player stats since 2018 |
 | `log_nfl_props.py` | Saves weekly snapshots of live NFL player-prop lines (passing, rushing, receiving yards, anytime TD) to build a historical dataset |
+| `prop_finder.py` | Research tool: compares each posted prop line (main and alternate) across books with the player's hit rate at that exact line, shrinks small samples toward the market's no-vig probability, and ranks where history and price disagree most |
 
 **Coming next:** testing logged prop lines against actual results, and comparing pricing and hold across sportsbooks.
 
@@ -75,4 +76,7 @@ To log prop lines, get a free key at [the-odds-api.com](https://the-odds-api.com
 ```
 python log_nfl_props.py --dry-run   # list upcoming games, no credits used
 python log_nfl_props.py             # save lines to data/nfl_props_log.csv
+python prop_finder.py --dry-run     # prop finder: list games and credit cost
+python prop_finder.py --team "Denver Broncos"   # score one game's props (~9 credits)
 ```
+On the free plan (500 credits/month), keep `prop_finder.py` to one or two games a week with `--team` or `--markets yards`.
